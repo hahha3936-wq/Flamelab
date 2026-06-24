@@ -1,0 +1,325 @@
+/* ============================================================
+   FlameLab · AI对话模块样式
+   对照提示词 4.1 第一展厅：AI对话"伊林小导师"
+   左右分栏 30:70，左侧知识导航手风琴，右侧对话区
+   ============================================================ */
+
+.fl-chat {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  gap: 20px;
+  width: min(92vw, 1280px);
+  margin: 24px auto;
+  min-height: calc(100vh - 48px - 48px);
+  padding-top: 24px;
+}
+
+/* ---------- 左侧知识导航面板 ---------- */
+.fl-chat__nav {
+  background: var(--fl-bg-secondary);
+  backdrop-filter: var(--fl-blur-glass);
+  -webkit-backdrop-filter: var(--fl-blur-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-lg);
+  padding: 20px;
+  height: fit-content;
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.fl-chat__nav-title {
+  font-family: var(--fl-font-serif);
+  font-size: 18px;
+  color: var(--fl-text-primary);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fl-border);
+}
+
+/* 手风琴 */
+.fl-chat__topic { margin-bottom: 8px; }
+.fl-chat__topic-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fl-text-secondary);
+  border-radius: var(--fl-radius-md);
+  transition: all 0.3s var(--fl-ease-out);
+}
+.fl-chat__topic-header:hover { color: var(--fl-text-primary); background: var(--fl-bg-glass); }
+.fl-chat__topic.is-open .fl-chat__topic-header { color: var(--fl-amber-bright); }
+.fl-chat__topic-icon { font-size: 16px; color: var(--fl-amber); }
+.fl-chat__topic-arrow { margin-left: auto; transition: transform 0.3s; color: var(--fl-text-disabled); }
+.fl-chat__topic.is-open .fl-chat__topic-arrow { transform: rotate(90deg); }
+
+.fl-chat__questions {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--fl-ease-out);
+}
+.fl-chat__topic.is-open .fl-chat__questions { max-height: 400px; }
+.fl-chat__question {
+  display: block;
+  padding: 8px 12px 8px 32px;
+  font-size: 13px;
+  color: var(--fl-text-secondary);
+  border-left: 2px solid transparent;
+  transition: all 0.25s var(--fl-ease-out);
+  cursor: pointer;
+}
+.fl-chat__question:hover {
+  color: var(--fl-text-primary);
+  border-left-color: var(--fl-amber);
+  background: var(--fl-amber-soft);
+}
+
+/* ---------- 右侧对话区 ---------- */
+.fl-chat__main {
+  display: flex;
+  flex-direction: column;
+  background: var(--fl-bg-secondary);
+  backdrop-filter: var(--fl-blur-glass);
+  -webkit-backdrop-filter: var(--fl-blur-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-lg);
+  overflow: hidden;
+}
+
+.fl-chat__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fl-border);
+}
+.fl-chat__avatar {
+  width: 40px;
+  height: 50px;
+  flex-shrink: 0;
+}
+.fl-chat__header-info { flex: 1; }
+.fl-chat__header-name {
+  font-family: var(--fl-font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fl-text-primary);
+}
+.fl-chat__header-status {
+  font-size: 12px;
+  color: var(--fl-success);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.fl-chat__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fl-success);
+  box-shadow: 0 0 6px var(--fl-success-glow);
+}
+
+/* 消息流 */
+.fl-chat__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  min-height: 400px;
+  max-height: calc(100vh - 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* AI 气泡 */
+.fl-chat__msg--ai {
+  align-self: flex-start;
+  max-width: 85%;
+  position: relative;
+}
+.fl-chat__bubble--ai {
+  background: var(--fl-bg-surface);
+  backdrop-filter: var(--fl-blur-glass);
+  -webkit-backdrop-filter: var(--fl-blur-glass);
+  border: 1px solid var(--fl-border);
+  border-left: 3px solid var(--fl-amber);
+  border-radius: var(--fl-radius-md);
+  padding: 14px 18px;
+  color: var(--fl-text-primary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.fl-chat__bubble--ai .fl-formula-card {
+  display: block;
+  margin: 8px 0;
+}
+
+/* 用户气泡 */
+.fl-chat__msg--user {
+  align-self: flex-end;
+  max-width: 75%;
+}
+.fl-chat__bubble--user {
+  background: var(--fl-amber-soft);
+  border: 1px solid var(--fl-border-amber);
+  border-right: 3px solid var(--fl-amber);
+  border-radius: var(--fl-radius-md);
+  padding: 14px 18px;
+  color: var(--fl-text-primary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* 追问建议标签 */
+.fl-chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* 思考中指示 */
+.fl-chat__thinking {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fl-text-secondary);
+  font-size: 13px;
+  padding: 12px 18px;
+}
+.fl-chat__thinking-dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fl-amber);
+  animation: fl-thinking 1.4s infinite;
+}
+.fl-chat__thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.fl-chat__thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes fl-thinking {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* 打字机光标 */
+.fl-chat__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--fl-amber-bright);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: fl-cursor-blink 1s infinite;
+}
+@keyframes fl-cursor-blink { 50% { opacity: 0; } }
+
+/* ---------- 底部输入区 ---------- */
+.fl-chat__input-area {
+  padding: 16px 20px;
+  border-top: 1px solid var(--fl-border);
+}
+.fl-chat__input-hint {
+  font-size: 12px;
+  color: var(--fl-text-secondary);
+  margin-bottom: 8px;
+}
+.fl-chat__input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fl-chat__input {
+  flex: 1;
+  padding: 14px 18px;
+  background: var(--fl-bg-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  color: var(--fl-text-primary);
+  font-size: 15px;
+  transition: all 0.35s var(--fl-ease-out);
+}
+.fl-chat__input:focus {
+  outline: none;
+  border-color: var(--fl-amber);
+  box-shadow: 0 0 20px var(--fl-amber-glow);
+}
+.fl-chat__send-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--fl-radius-md);
+  background: linear-gradient(135deg, var(--fl-amber), var(--fl-amber-bright));
+  color: var(--fl-bg-primary);
+  font-size: 20px;
+  transition: all 0.3s var(--fl-ease-out);
+  flex-shrink: 0;
+}
+.fl-chat__send-btn:hover { box-shadow: 0 0 20px var(--fl-amber-glow); transform: translateY(-2px); }
+.fl-chat__send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.fl-chat__mode-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--fl-text-secondary);
+  background: var(--fl-bg-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  transition: all 0.3s;
+}
+.fl-chat__mode-btn:hover, .fl-chat__mode-btn.is-active {
+  color: var(--fl-amber-bright);
+  border-color: var(--fl-border-amber);
+}
+
+/* 词云模式提示 */
+.fl-chat__wordcloud-hint {
+  padding: 10px 14px;
+  background: var(--fl-blue-soft);
+  border: 1px solid rgba(108, 142, 191, 0.4);
+  border-radius: var(--fl-radius-md);
+  font-size: 13px;
+  color: var(--fl-blue-bright);
+  margin-bottom: 12px;
+}
+
+/* 词云画布 */
+.fl-chat__wordcloud-container {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  background: var(--fl-bg-secondary);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#fl-wordcloud-canvas { max-width: 100%; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1023px) {
+  .fl-chat { grid-template-columns: 35% 65%; }
+}
+@media (max-width: 767px) {
+  .fl-chat {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .fl-chat__nav {
+    position: relative;
+    top: auto;
+    max-height: 200px;
+  }
+  .fl-chat__messages { max-height: calc(100vh - 380px); min-height: 300px; }
+}

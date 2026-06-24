@@ -1,0 +1,118 @@
+/* ============================================================
+   FlameLab · 全局重置 + 自定义滚动条
+   对照提示词 2.x / 五·响应式 / 六·性能
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--fl-font-sans);
+  font-size: var(--fl-fs-body);
+  line-height: var(--fl-lh-body);
+  color: var(--fl-text-primary);
+  background-color: var(--fl-bg-primary);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 标题默认衬线 */
+h1, h2, h3, h4 {
+  font-family: var(--fl-font-serif);
+  font-weight: 600;
+  line-height: var(--fl-lh-tight);
+  letter-spacing: var(--fl-ls-title);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img, svg, canvas, video {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol { list-style: none; }
+
+/* 文本选择：琥珀金色调 */
+::selection {
+  background: rgba(212, 165, 116, 0.3);
+  color: var(--fl-text-primary);
+}
+
+/* ---------- 自定义滚动条（窄条、暗色、圆角） ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 165, 116, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 165, 116, 0.3);
+  border-radius: var(--fl-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 165, 116, 0.55);
+}
+
+/* ---------- 焦点可见性（无障碍） ---------- */
+:focus-visible {
+  outline: 2px solid var(--fl-amber-bright);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- 减少动画偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 触摸设备：禁用自定义光标时仍需隐藏原生在某些区域的差异，统一交互反馈 */
+@media (hover: none) {
+  /* 移动端 hover 效果由 :active 承担 */
+}

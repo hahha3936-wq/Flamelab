@@ -1,0 +1,38 @@
+/* ============================================================
+   FlameLab · 毕业时刻样式（占位，第4块填充）
+   对照提示词 4.5 毕业时刻
+   ============================================================ */
+
+.fl-graduation {
+  position: fixed;
+  inset: 0;
+  z-index: var(--fl-z-hero);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #16161f 0%, var(--fl-bg-primary) 80%);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s var(--fl-ease-out);
+}
+.fl-graduation.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fl-graduation__text {
+  font-family: var(--fl-font-serif);
+  font-size: clamp(20px, 2.4vw, 30px);
+  color: var(--fl-amber-bright);
+  letter-spacing: var(--fl-ls-title);
+  line-height: 1.8;
+  max-width: min(80vw, 640px);
+  text-shadow: 0 0 30px var(--fl-amber-glow);
+}
+
+.fl-graduation__badge {
+  width: 120px;
+  height: 120px;
+}

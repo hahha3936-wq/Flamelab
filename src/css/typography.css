@@ -1,0 +1,100 @@
+/* ============================================================
+   FlameLab · 字体加载与文字层级
+   对照提示词 2.3 字体系统 / 2.4 排版原则
+   思源宋体(标题) + 思源黑体(正文) + JetBrains Mono(数字/化学式) + Playfair Display(英文装饰)
+   通过 CDN @import，避免本地字体体积；带 font-display: swap
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+/* ---------- 文字层级工具类 ----------
+   层级三重区分：字号 + 字重 + 颜色
+   页面标题 → 模块标题 → 卡片标题 → 正文 → 辅助文字
+   ---------------------------------------- */
+
+.fl-h-hero {
+  font-family: var(--fl-font-serif);
+  font-size: var(--fl-fs-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--fl-ls-title);
+  color: var(--fl-text-primary);
+}
+
+.fl-h-module {
+  font-family: var(--fl-font-serif);
+  font-size: var(--fl-fs-module);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--fl-ls-title);
+  color: var(--fl-text-primary);
+}
+
+.fl-h-card {
+  font-family: var(--fl-font-sans);
+  font-size: var(--fl-fs-card);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--fl-text-primary);
+}
+
+.fl-text-body {
+  font-family: var(--fl-font-sans);
+  font-size: var(--fl-fs-body);
+  font-weight: 400;
+  line-height: var(--fl-lh-body);
+  color: var(--fl-text-primary);
+}
+
+.fl-text-aux {
+  font-family: var(--fl-font-sans);
+  font-size: var(--fl-fs-aux);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--fl-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* 英文装饰字（Logo 副标题、装饰短句） */
+.fl-text-decor {
+  font-family: var(--fl-font-decor);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: var(--fl-ls-aux);
+  color: var(--fl-amber);
+}
+
+/* 数字/代码/化学式：精确感 */
+.fl-mono {
+  font-family: var(--fl-font-mono);
+  font-feature-settings: "tnum";
+}
+
+/* 正文段落间距：大行高保证低龄用户阅读舒适 */
+.fl-prose p {
+  margin-bottom: 1.5em;
+}
+.fl-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* 模块标题装饰：左侧琥珀金竖线 */
+.fl-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fl-space-4);
+}
+.fl-section-title::before {
+  content: "";
+  width: 4px;
+  height: 0.85em;
+  background: linear-gradient(180deg, var(--fl-amber-bright), var(--fl-amber));
+  border-radius: var(--fl-radius-pill);
+  box-shadow: 0 0 12px var(--fl-amber-glow);
+}
+
+/* 响应式：移动端略微收紧字距 */
+@media (max-width: 767px) {
+  .fl-prose p { margin-bottom: 1.2em; }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0c14" />
+  <meta name="description" content="火焰实验室 FlameLab —— 看不见的化学反应，用技术让它被看见。面向青少年的沉浸式化学科普交互学习平台。" />
+
+  <!-- 社交分享 -->
+  <meta property="og:title" content="火焰实验室 FlameLab" />
+  <meta property="og:description" content="看不见的化学反应，用技术让它被看见。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+
+  <!-- favicon（火焰 SVG） -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- 字体预连接 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+  <title>火焰实验室 FlameLab</title>
+</head>
+<body>
+  <!-- 自定义光标层（cursor.js 注入） -->
+  <div id="fl-cursor" aria-hidden="true"></div>
+
+  <!-- Three.js 全局背景画布层（background-field.js 注入） -->
+  <canvas id="fl-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- 首屏火焰专用画布层（hero-scene.js 注入，开场结束后淡出） -->
+  <canvas id="fl-hero-canvas" aria-hidden="true"></canvas>
+
+  <!-- 模块转场遮罩层（transitions.js 注入） -->
+  <div id="fl-transition-mask" aria-hidden="true"></div>
+
+  <!-- 顶部导航 -->
+  <header id="fl-nav" class="fl-nav">
+    <a class="fl-nav__logo" href="#/">
+      <span class="fl-nav__logo-cn">火焰实验室</span>
+      <span class="fl-nav__logo-en">FlameLab</span>
+    </a>
+    <nav class="fl-nav__links" aria-label="主导航">
+      <a href="#/chat"      data-route="chat">对话伊林</a>
+      <a href="#/molecule"  data-route="molecule">分子之舞</a>
+      <a href="#/experiment" data-route="experiment">动手实验</a>
+      <a href="#/quiz"      data-route="quiz">知识挑战</a>
+      <a href="#/video"     data-route="video">视频课堂</a>
+    </nav>
+    <div class="fl-nav__tools">
+      <button id="fl-sound-toggle" class="fl-nav__icon-btn" aria-label="点击启用声音" title="点击启用声音">
+        <span class="fl-nav__icon--sound-off" aria-hidden="true"></span>
+      </button>
+      <button id="fl-profile-btn" class="fl-nav__icon-btn" aria-label="打开个人中心" title="个人中心">
+        <span class="fl-nav__icon--profile" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容区（路由模块挂载点） -->
+  <main id="fl-app"></main>
+
+  <!-- 伊林全局悬浮位（mascot-view.js 注入） -->
+  <div id="fl-mascot-global" aria-hidden="true"></div>
+
+  <!-- 个人中心侧边抽屉（progress.js 注入） -->
+  <aside id="fl-profile-drawer" aria-hidden="true"></aside>
+
+  <!-- 屏幕过场遮罩：首屏火焰开场时全屏（hero-scene.js 控制） -->
+  <div id="fl-hero-overlay" aria-hidden="true"></div>
+
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>

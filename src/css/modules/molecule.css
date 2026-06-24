@@ -1,0 +1,318 @@
+/* ============================================================
+   FlameLab · 3D分子模块样式
+   对照提示词 4.2 第二展厅：3D分子模拟
+   ============================================================ */
+
+.fl-molecule {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: calc(100vh - 48px);
+  padding-top: 48px;
+}
+
+#fl-molecule-canvas {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 48px);
+  display: block;
+  background: radial-gradient(ellipse at 50% 40%, #e8ecf4 0%, #dde3ee 60%, #d0d8e6 100%);
+}
+
+/* ---------- 左侧悬浮控制面板 ---------- */
+.fl-molecule__panel {
+  position: absolute;
+  z-index: 5;
+  padding: 20px;
+  background: var(--fl-bg-secondary);
+  backdrop-filter: var(--fl-blur-glass);
+  -webkit-backdrop-filter: var(--fl-blur-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-lg);
+  box-shadow: var(--fl-shadow-md);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+.fl-molecule__panel--left {
+  top: 80px;
+  left: 24px;
+  width: 240px;
+}
+.fl-molecule__panel--right {
+  top: 80px;
+  right: 24px;
+  width: 280px;
+}
+
+.fl-molecule__panel h3 {
+  font-family: var(--fl-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fl-amber-bright);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.fl-molecule__panel-section {
+  margin-bottom: 20px;
+}
+.fl-molecule__panel-section:last-child { margin-bottom: 0; }
+
+/* 模型选择器（自定义下拉） */
+.fl-molecule__select {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--fl-bg-surface);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  color: var(--fl-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4a574'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 20px;
+}
+.fl-molecule__select:focus {
+  outline: none;
+  border-color: var(--fl-amber);
+}
+
+/* 反应按钮组 */
+.fl-molecule__reaction-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fl-molecule__reaction-btn {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--fl-amber-bright);
+  background: var(--fl-bg-glass);
+  border: 1px solid var(--fl-border-amber);
+  border-radius: var(--fl-radius-md);
+  transition: all 0.3s var(--fl-ease-out);
+}
+.fl-molecule__reaction-btn:hover {
+  background: var(--fl-amber-soft);
+}
+.fl-molecule__reaction-btn.is-active {
+  background: linear-gradient(135deg, var(--fl-amber), var(--fl-amber-bright));
+  color: var(--fl-bg-primary);
+  border-color: transparent;
+}
+
+/* 播放控制 */
+.fl-molecule__play-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.fl-molecule__ctrl-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--fl-radius-sm);
+  color: var(--fl-text-secondary);
+  background: var(--fl-bg-surface);
+  border: 1px solid var(--fl-border);
+  transition: all 0.3s var(--fl-ease-out);
+}
+.fl-molecule__ctrl-btn:hover {
+  color: var(--fl-amber-bright);
+  border-color: var(--fl-border-amber);
+}
+.fl-molecule__ctrl-btn.is-active {
+  color: var(--fl-amber-bright);
+  background: var(--fl-amber-soft);
+}
+
+/* 时间轴滑块 */
+.fl-molecule__timeline {
+  position: relative;
+  height: 6px;
+  background: var(--fl-bg-surface);
+  border-radius: var(--fl-radius-pill);
+  cursor: pointer;
+}
+.fl-molecule__timeline-progress {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--fl-amber), var(--fl-amber-bright));
+  border-radius: var(--fl-radius-pill);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+.fl-molecule__timeline-handle {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--fl-amber-bright);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--fl-amber-glow);
+  cursor: grab;
+}
+
+/* 显示选项开关 */
+.fl-molecule__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--fl-text-secondary);
+}
+
+/* ---------- 右侧信息面板（展品说明牌） ---------- */
+.fl-molecule__info-formula {
+  text-align: center;
+  padding: 16px;
+  background: var(--fl-bg-surface);
+  border-left: 2px solid var(--fl-amber);
+  border-radius: var(--fl-radius-sm);
+  margin-bottom: 16px;
+}
+.fl-molecule__info-formula .katex {
+  font-size: 28px;
+  color: var(--fl-text-primary);
+}
+.fl-molecule__info-name {
+  text-align: center;
+  font-size: 14px;
+  color: var(--fl-text-secondary);
+  margin-bottom: 16px;
+}
+
+.fl-molecule__info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.fl-molecule__info-cell {
+  padding: 8px 10px;
+  background: var(--fl-bg-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-sm);
+}
+.fl-molecule__info-cell-label {
+  font-size: 11px;
+  color: var(--fl-text-secondary);
+}
+.fl-molecule__info-cell-value {
+  font-family: var(--fl-font-mono);
+  font-size: 15px;
+  color: var(--fl-amber-bright);
+  font-weight: 500;
+}
+.fl-molecule__info-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--fl-text-secondary);
+}
+
+/* 不完全燃烧警告框 */
+.fl-molecule__warning {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(196, 107, 107, 0.1);
+  border: 1px solid rgba(196, 107, 107, 0.4);
+  border-radius: var(--fl-radius-sm);
+  font-size: 12px;
+  color: var(--fl-error);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ---------- 底部方程式栏 ---------- */
+.fl-molecule__equation-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--fl-bg-secondary);
+  backdrop-filter: var(--fl-blur-glass);
+  -webkit-backdrop-filter: var(--fl-blur-glass);
+  border-top: 1px solid var(--fl-border);
+  z-index: 4;
+}
+.fl-molecule__equation-bar .katex {
+  font-size: 24px;
+}
+.fl-molecule__equation-bar .katex .fl-eq-active {
+  color: var(--fl-amber-bright);
+}
+
+/* 阶段标签 */
+.fl-molecule__stage-label {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  background: var(--fl-bg-secondary);
+  border: 1px solid var(--fl-border-amber);
+  border-radius: var(--fl-radius-pill);
+  font-size: 13px;
+  color: var(--fl-amber-bright);
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.4s var(--fl-ease-out);
+}
+.fl-molecule__stage-label.is-visible { opacity: 1; }
+
+/* CSS2D 标签样式 */
+.fl-molecule__label {
+  padding: 2px 8px;
+  background: var(--fl-bg-secondary);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-sm);
+  font-family: var(--fl-font-mono);
+  font-size: 11px;
+  color: var(--fl-amber-bright);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 加载提示 */
+.fl-molecule__loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--fl-text-secondary);
+  font-size: 14px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1023px) {
+  .fl-molecule__panel--left { width: 200px; }
+  .fl-molecule__panel--right { width: 240px; }
+}
+@media (max-width: 767px) {
+  .fl-molecule__panel {
+    position: relative;
+    top: auto; left: auto; right: auto;
+    width: 100%;
+    margin: 12px;
+    max-height: none;
+  }
+  .fl-molecule__panel--left { display: none; }
+  .fl-molecule__panel--right { display: none; }
+}

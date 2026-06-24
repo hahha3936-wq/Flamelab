@@ -1,0 +1,323 @@
+/* ============================================================
+   FlameLab · 虚拟实验模块样式
+   对照提示词 4.3 第三展厅：虚拟实验交互
+   2D SVG + CSS动画 + GSAP，线条画风格器材
+   ============================================================ */
+
+.fl-experiment {
+  width: min(92vw, 1200px);
+  margin: 24px auto;
+  padding-top: 24px;
+}
+
+.fl-experiment__header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.fl-experiment__title {
+  font-family: var(--fl-font-serif);
+  font-size: var(--fl-fs-module);
+  color: var(--fl-text-primary);
+  margin-bottom: 8px;
+}
+.fl-experiment__subtitle {
+  color: var(--fl-text-secondary);
+  font-size: var(--fl-fs-aux);
+}
+
+/* 实验切换标签 */
+.fl-experiment__tabs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.fl-experiment__tab {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: var(--fl-text-secondary);
+  background: var(--fl-bg-glass);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-pill);
+  transition: all 0.3s var(--fl-ease-out);
+}
+.fl-experiment__tab.is-active {
+  color: var(--fl-amber-bright);
+  border-color: var(--fl-border-amber);
+  background: var(--fl-amber-soft);
+}
+
+/* 实验舞台 */
+.fl-experiment__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 420px;
+  background: radial-gradient(ellipse at center, var(--fl-bg-surface) 0%, var(--fl-bg-secondary) 80%);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-lg);
+  overflow: hidden;
+}
+.fl-experiment__svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 操作按钮栏 */
+.fl-experiment__controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* 火焰（烧瓶内，CSS 多层伪元素） */
+.fl-exp-flame {
+  position: absolute;
+  transform-origin: bottom center;
+}
+.fl-exp-flame__layer {
+  position: absolute;
+  border-radius: 50% 50% 20% 20%;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fl-flicker-core 0.6s var(--fl-ease-sine) infinite;
+}
+.fl-exp-flame__layer--core {
+  width: 14px; height: 22px;
+  background: radial-gradient(ellipse at 50% 70%, #fff8e7, #f0c27f);
+  z-index: 3;
+}
+.fl-exp-flame__layer--mid {
+  width: 22px; height: 34px;
+  background: radial-gradient(ellipse at 50% 70%, #f0c27f, #d4a574);
+  opacity: 0.8;
+  animation-duration: 0.5s;
+  z-index: 2;
+}
+.fl-exp-flame__layer--outer {
+  width: 30px; height: 42px;
+  background: radial-gradient(ellipse at 50% 70%, #d4a574, #8b2500);
+  opacity: 0.5;
+  animation-duration: 0.8s;
+  z-index: 1;
+}
+
+/* 气泡 */
+.fl-exp-bubble {
+  fill: rgba(163, 196, 243, 0.4);
+  stroke: rgba(163, 196, 243, 0.6);
+  stroke-width: 1;
+}
+
+/* 石灰水颜色变化（由 JS 控制 fill） */
+.fl-exp-limewater { transition: fill 3s linear; }
+
+/* 谢幕：装置消散光点 */
+.fl-exp-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fl-amber-bright);
+  box-shadow: 0 0 6px var(--fl-amber);
+  pointer-events: none;
+}
+
+/* 方程式卡片（谢幕时浮现） */
+.fl-exp-finale {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  text-align: center;
+  padding: 24px 36px;
+  background: var(--fl-bg-secondary);
+  backdrop-filter: var(--fl-blur-glass);
+  border: 1px solid var(--fl-border-amber);
+  border-radius: var(--fl-radius-lg);
+  box-shadow: var(--fl-shadow-lg);
+  opacity: 0;
+  transition: all 0.8s var(--fl-ease-out);
+  z-index: 5;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.fl-exp-finale.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.fl-exp-finale .katex { font-size: 18px; color: var(--fl-amber-bright); }
+.fl-exp-finale__comment {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--fl-text-secondary);
+  line-height: 1.7;
+}
+.fl-exp-finale__comment strong { color: var(--fl-amber-bright); }
+
+/* 原理说明卡片（实验二谢幕） */
+.fl-exp-principle {
+  margin-top: 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fl-exp-principle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--fl-text-primary);
+}
+.fl-exp-principle-icon {
+  color: var(--fl-amber);
+  font-size: 16px;
+}
+
+/* 蜡烛火焰 */
+.fl-exp-candle-flame {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.fl-exp-candle-flame__inner {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 16px;
+  background: radial-gradient(ellipse at 50% 70%, #fff8e7, #f0c27f);
+  border-radius: 50% 50% 20% 20%;
+  animation: fl-flicker-core 0.5s var(--fl-ease-sine) infinite;
+}
+.fl-exp-candle-flame.is-dying {
+  animation: fl-candle-die 0.5s var(--fl-ease-out) forwards;
+}
+@keyframes fl-candle-die {
+  to { transform: scale(0); opacity: 0; }
+}
+
+/* CO₂ 气体流粒子 */
+.fl-exp-gas-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(200, 200, 200, 0.5);
+  pointer-events: none;
+}
+
+/* CO₂ 液体式填充层（从阶梯底部逐渐上升淹没蜡烛） */
+.fl-exp-co2-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* 阶梯底部在 SVG y=350，viewBox高450 → 77.8% 位置 */
+  bottom: 22.2%;
+  height: 0%;
+  background: linear-gradient(
+    to top,
+    rgba(180, 190, 210, 0.35) 0%,
+    rgba(160, 170, 195, 0.25) 40%,
+    rgba(140, 155, 185, 0.12) 70%,
+    rgba(120, 140, 175, 0.04) 100%
+  );
+  border-top: 1px solid rgba(180, 195, 220, 0.25);
+  pointer-events: none;
+  z-index: 2;
+}
+/* 顶部微弱波浪 */
+.fl-exp-co2-layer::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    rgba(180, 195, 220, 0.2) 10px,
+    transparent 20px
+  );
+  animation: fl-co2-wave 3s linear infinite;
+}
+@keyframes fl-co2-wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(20px); }
+}
+
+/* 观察记录笔记本 */
+.fl-experiment__notebook {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  max-width: 90vw;
+  height: 100vh;
+  background: rgba(19, 19, 31, 0.95);
+  backdrop-filter: var(--fl-blur-strong);
+  border-left: 1px solid var(--fl-border-strong);
+  transform: translateX(100%);
+  transition: transform 0.5s var(--fl-ease-out);
+  z-index: 250;
+  padding: 24px;
+  overflow-y: auto;
+}
+.fl-experiment__notebook.is-open { transform: translateX(0); }
+.fl-experiment__notebook-title {
+  font-family: var(--fl-font-serif);
+  font-size: 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fl-experiment__notebook-paper {
+  padding: 20px;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(108, 142, 191, 0.15) 31px,
+      rgba(108, 142, 191, 0.15) 32px
+    ),
+    rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-md);
+  min-height: 300px;
+}
+.fl-experiment__notebook-textarea {
+  width: 100%;
+  min-height: 280px;
+  background: transparent;
+  border: none;
+  color: var(--fl-text-primary);
+  font-size: 15px;
+  line-height: 32px;
+  resize: vertical;
+  font-family: var(--fl-font-sans);
+}
+.fl-experiment__notebook-textarea:focus { outline: none; }
+
+/* 烟雾（蜡烛熄灭后） */
+.fl-exp-smoke {
+  position: absolute;
+  width: 4px;
+  height: 30px;
+  background: linear-gradient(to top, rgba(138,134,144,0.5), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 响应式 */
+@media (max-width: 767px) {
+  .fl-experiment__stage { min-height: 320px; aspect-ratio: 4/3; }
+  .fl-experiment__notebook { width: 100%; }
+}

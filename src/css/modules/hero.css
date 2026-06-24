@@ -1,0 +1,67 @@
+/* ============================================================
+   FlameLab · 首屏火焰开场样式（占位，第2块填充）
+   对照提示词 4.0 首屏：火焰开场
+   ============================================================ */
+
+/* 开场遮罩内文字与控件 */
+.fl-hero-skip {
+  position: fixed;
+  top: 60px;
+  right: 24px;
+  z-index: calc(var(--fl-z-hero) + 1);
+  font-size: var(--fl-fs-aux);
+  color: var(--fl-text-secondary);
+  padding: 6px 14px;
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius-pill);
+  background: var(--fl-bg-glass);
+  backdrop-filter: var(--fl-blur-glass);
+  opacity: 0;
+  transition: opacity 0.4s var(--fl-ease-out);
+  pointer-events: none;
+}
+.fl-hero-skip.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fl-hero-skip:hover {
+  color: var(--fl-amber-bright);
+  border-color: var(--fl-border-amber);
+}
+
+.fl-hero-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: calc(var(--fl-z-hero) + 1);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.fl-hero-title__main {
+  font-family: var(--fl-font-serif);
+  font-size: var(--fl-fs-hero);
+  font-weight: 700;
+  letter-spacing: var(--fl-ls-title);
+  color: var(--fl-text-primary);
+  text-shadow: 0 0 30px var(--fl-amber-glow), 0 0 60px rgba(212,165,116,0.3);
+}
+.fl-hero-title__sub {
+  margin-top: var(--fl-space-5);
+  font-family: var(--fl-font-sans);
+  font-size: var(--fl-fs-aux);
+  letter-spacing: var(--fl-ls-aux);
+  color: var(--fl-text-secondary);
+}
+
+.fl-hero-scroll-hint {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: calc(var(--fl-z-hero) + 1);
+  width: 24px;
+  height: 40px;
+  opacity: 0;
+}

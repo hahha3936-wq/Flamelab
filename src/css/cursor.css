@@ -1,0 +1,112 @@
+/* ============================================================
+   FlameLab · 自定义光标
+   对照提示词 2.6 全局交互细节
+   8px 琥珀发光圆点 + 柔和光晕 + 平滑插值跟随（cursor.js）
+   状态：默认圆点 / 可点击 24px 圆环 / 3D 十字准星 / 文本竖线 / 拖拽实心
+   仅桌面端（hover: hover 且指针设备），移动端回退系统光标
+   ============================================================ */
+
+/* ---------- 启用自定义光标：隐藏系统光标 ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body.fl-custom-cursor,
+  body.fl-custom-cursor * {
+    cursor: none;
+  }
+
+  #fl-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fl-amber-bright);
+    box-shadow: 0 0 6px var(--fl-amber), 0 0 14px var(--fl-amber-glow);
+    pointer-events: none;       /* 不拦截事件 */
+    z-index: var(--fl-z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.25s var(--fl-ease-out),
+                height 0.25s var(--fl-ease-out),
+                background 0.25s var(--fl-ease-out),
+                border 0.25s var(--fl-ease-out),
+                box-shadow 0.25s var(--fl-ease-out);
+    mix-blend-mode: normal;  /* 亮色主题不需要混合模式 */
+  }
+
+  /* 默认态：实心小圆点（已设） */
+
+  /* 可点击元素：扩大为 24px 空心圆环 */
+  #fl-cursor.fl-cursor--clickable {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: 1.5px solid var(--fl-amber-bright);
+    box-shadow: 0 0 12px var(--fl-amber-glow), inset 0 0 6px var(--fl-amber-glow);
+  }
+
+  /* 3D 场景：十字准星 */
+  #fl-cursor.fl-cursor--crosshair {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    mix-blend-mode: normal;
+  }
+  #fl-cursor.fl-cursor--crosshair::before,
+  #fl-cursor.fl-cursor--crosshair::after {
+    content: "";
+    position: absolute;
+    background: var(--fl-amber-bright);
+    box-shadow: 0 0 4px var(--fl-amber);
+  }
+  #fl-cursor.fl-cursor--crosshair::before {
+    /* 横线 */
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+  #fl-cursor.fl-cursor--crosshair::after {
+    /* 竖线 */
+    top: 0; bottom: 0; left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  /* 文本选择：竖线 */
+  #fl-cursor.fl-cursor--text {
+    width: 2px;
+    height: 22px;
+    border-radius: 1px;
+    background: var(--fl-amber-bright);
+    box-shadow: 0 0 6px var(--fl-amber);
+  }
+
+  /* 拖拽：圆环缩小变实心 */
+  #fl-cursor.fl-cursor--dragging {
+    width: 16px;
+    height: 16px;
+    background: var(--fl-amber-bright);
+    border: none;
+    box-shadow: 0 0 16px var(--fl-amber);
+  }
+
+  /* 思考/加载态：脉冲 */
+  #fl-cursor.fl-cursor--busy {
+    animation: fl-cursor-pulse 1.2s var(--fl-ease-sine) infinite;
+  }
+  @keyframes fl-cursor-pulse {
+    0%, 100% { box-shadow: 0 0 6px var(--fl-amber), 0 0 12px var(--fl-amber-glow); }
+    50%      { box-shadow: 0 0 12px var(--fl-amber), 0 0 28px var(--fl-amber-glow); }
+  }
+
+  /* 隐藏态（光标离开窗口） */
+  #fl-cursor.fl-cursor--hidden {
+    opacity: 0;
+  }
+}
+
+/* ---------- 移动端/触摸：禁用自定义光标，回退系统 ---------- */
+@media (hover: none), (pointer: coarse) {
+  #fl-cursor { display: none !important; }
+}

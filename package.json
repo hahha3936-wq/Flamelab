@@ -1,0 +1,26 @@
+{
+  "name": "flame-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "火焰实验室 FlameLab —— 青少年化学科普交互学习平台",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tsparticles/confetti": "^3.7.1",
+    "gsap": "^3.13.0",
+    "html2canvas": "^1.4.1",
+    "howler": "^2.2.4",
+    "katex": "^0.16.22",
+    "localforage": "^1.10.0",
+    "three": "^0.180.0",
+    "tone": "^15.1.22",
+    "wordcloud": "^1.2.2"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

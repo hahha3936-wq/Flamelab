@@ -1,0 +1,181 @@
+/* ============================================================
+   FlameLab · 视频课堂样式
+   沉浸式单视频：全屏视频为主，控件hover出现，标题自动淡出
+   ============================================================ */
+
+.fl-video-showcase {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+/* ---------- 视频 ---------- */
+.fl-video-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+.fl-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+/* 极淡底部渐变，仅让底部内容微微可读 */
+.fl-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 18%);
+  pointer-events: none;
+}
+
+/* ---------- 标题区（自动淡出） ---------- */
+.fl-video-hero {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 1.5s var(--fl-ease-out), transform 1.5s var(--fl-ease-out);
+  pointer-events: none;
+}
+.fl-video-hero.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -60%);
+}
+.fl-video-hero__label {
+  font-family: var(--fl-font-decor);
+  font-size: clamp(13px, 1.8vw, 16px);
+  color: var(--fl-amber-bright);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fl-video-hero__title {
+  font-family: var(--fl-font-serif);
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.6);
+  margin: 10px 0;
+}
+.fl-video-hero__subtitle {
+  font-size: clamp(13px, 1.6vw, 16px);
+  color: rgba(255,255,255,0.8);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+
+/* ---------- 底部控制栏（hover展开） ---------- */
+.fl-video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 12px 24px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--fl-ease-out), transform 0.4s var(--fl-ease-out);
+}
+.fl-video-showcase:hover .fl-video-controls {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fl-video-controls__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+/* 播放/暂停按钮 */
+.fl-video-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+.fl-video-ctrl-btn:hover { background: rgba(255,255,255,0.3); }
+.fl-video-ctrl-btn svg { width: 18px; height: 18px; }
+/* 进度条 */
+.fl-video-progress-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.fl-video-progress-fill {
+  height: 100%;
+  background: var(--fl-amber-bright);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+.fl-video-progress-track:hover .fl-video-progress-fill {
+  height: 6px;
+  margin-top: -1px;
+}
+/* 时间 */
+.fl-video-time {
+  font-family: var(--fl-font-mono);
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  flex-shrink: 0;
+  min-width: 80px;
+}
+/* 音量/全屏 */
+.fl-video-ctrl-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.fl-video-ctrl-icon:hover { color: #fff; }
+.fl-video-ctrl-icon svg { width: 18px; height: 18px; }
+
+/* ---------- 底部信息栏 ---------- */
+.fl-video-info {
+  position: relative;
+  z-index: 2;
+  padding: var(--fl-space-7) var(--fl-space-6);
+  background: var(--fl-bg-primary);
+}
+.fl-video-info__content {
+  max-width: var(--fl-content-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--fl-space-6);
+}
+.fl-video-info__text { flex: 1; max-width: 640px; }
+.fl-video-info__meta { display: flex; gap: 8px; flex-shrink: 0; padding-top: 4px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 767px) {
+  .fl-video-controls__row { gap: 8px; padding: 0 8px; }
+  .fl-video-info__content { flex-direction: column; }
+  .fl-video-ctrl-btn { width: 32px; height: 32px; }
+}

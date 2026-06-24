@@ -1,0 +1,53 @@
+{
+  "eggs": [
+    {
+      "id": "poke-molecule",
+      "name": "你戳到我了",
+      "trigger": { "module": "molecule-3d", "condition": "rotation-front-facing-1s" },
+      "response": {
+        "type": "shake-bubble",
+        "text": "你戳到我了 :)",
+        "once_per_session": true
+      }
+    },
+    {
+      "id": "chat-rapid-fire",
+      "name": "等等让我喘口气",
+      "trigger": { "module": "ai-chat", "condition": "3-messages-in-3s" },
+      "response": {
+        "type": "mascot-smoke",
+        "text": "等等……让我喘口气……",
+        "once_per_session": true
+      }
+    },
+    {
+      "id": "konami",
+      "name": "Konami Code",
+      "trigger": { "module": "global", "condition": "konami-code" },
+      "response": {
+        "type": "invert-colors",
+        "duration_ms": 3000,
+        "once_ever": true
+      }
+    },
+    {
+      "id": "idle-particles",
+      "name": "粒子秘密",
+      "trigger": { "module": "global", "condition": "idle-5min" },
+      "response": {
+        "type": "particles-shape",
+        "shapes": ["heart", "molecule"],
+        "repeatable": true
+      }
+    },
+    {
+      "id": "return-visit",
+      "name": "又见面了",
+      "trigger": { "module": "global", "condition": "return-within-24h" },
+      "response": {
+        "type": "warm-greeting",
+        "flame-wave": true
+      }
+    }
+  ]
+}

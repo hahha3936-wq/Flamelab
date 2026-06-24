@@ -1,0 +1,119 @@
+/* ============================================================
+   FlameLab · AI讲解悬浮面板
+   对照提示词 4.4 测评模块 AI讲解功能
+   可移动、可关闭的讲解弹窗，替代跳转到对话页
+   ============================================================ */
+
+.fl-quiz-explain-panel {
+  position: fixed;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  width: 380px;
+  max-height: 70vh;
+  background: var(--fl-bg-secondary);
+  backdrop-filter: var(--fl-blur-glass);
+  -webkit-backdrop-filter: var(--fl-blur-glass);
+  border: 1px solid var(--fl-border-amber);
+  border-radius: var(--fl-radius-lg);
+  box-shadow: var(--fl-shadow-lg);
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.95);
+  transition: opacity 0.35s var(--fl-ease-out), transform 0.35s var(--fl-ease-out);
+  pointer-events: none;
+}
+.fl-quiz-explain-panel.is-visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+/* 拖拽标题栏 */
+.fl-quiz-explain-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--fl-border);
+  cursor: move;
+  user-select: none;
+}
+.fl-quiz-explain-title {
+  font-family: var(--fl-font-serif);
+  font-size: 16px;
+  color: var(--fl-amber-bright);
+}
+.fl-quiz-explain-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--fl-text-secondary);
+  transition: all 0.2s;
+}
+.fl-quiz-explain-close:hover {
+  color: var(--fl-text-primary);
+  background: var(--fl-bg-glass);
+}
+
+/* 内容区 */
+.fl-quiz-explain-body {
+  padding: 18px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--fl-text-primary);
+}
+.fl-quiz-explain-question {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: var(--fl-bg-glass);
+  border-radius: var(--fl-radius-sm);
+  border-left: 3px solid var(--fl-blue);
+}
+.fl-quiz-explain-question-label {
+  font-size: 12px;
+  color: var(--fl-blue-bright);
+  margin-bottom: 4px;
+}
+.fl-quiz-explain-answer {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: var(--fl-radius-sm);
+}
+.fl-quiz-explain-answer--correct {
+  background: rgba(94, 158, 139, 0.1);
+  border-left: 3px solid var(--fl-success);
+}
+.fl-quiz-explain-answer--wrong {
+  background: rgba(196, 107, 107, 0.1);
+  border-left: 3px solid var(--fl-error);
+}
+.fl-quiz-explain-answer-label {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.fl-quiz-explain-explanation {
+  color: var(--fl-text-secondary);
+  line-height: 1.9;
+}
+
+/* 响应式 */
+@media (max-width: 767px) {
+  .fl-quiz-explain-panel {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    top: 10vh;
+    transform: none;
+  }
+  .fl-quiz-explain-panel.is-visible {
+    transform: none;
+  }
+}

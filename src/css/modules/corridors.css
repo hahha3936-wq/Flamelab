@@ -1,0 +1,82 @@
+/* ============================================================
+   FlameLab · 展厅过渡走廊样式（占位，第2块填充）
+   对照提示词 4.0.3 展厅过渡走廊
+   ============================================================ */
+
+.fl-corridor {
+  position: relative;
+  height: 50vh;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 两侧流动光带（博物馆走廊墙上的光带装饰） */
+.fl-corridor__lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fl-corridor__light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--fl-amber) 30%,
+    var(--fl-amber-bright) 50%,
+    var(--fl-amber) 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  filter: blur(1px);
+  box-shadow: 0 0 12px var(--fl-amber-glow);
+}
+.fl-corridor__light--left {
+  left: 18%;
+  animation: fl-corridor-flow 8s linear infinite;
+}
+.fl-corridor__light--right {
+  right: 18%;
+  animation: fl-corridor-flow 8s linear infinite reverse;
+  animation-delay: -3s;
+  opacity: 0.35;
+}
+/* 光带流动：背景渐变上下移动制造"光在流动"错觉 */
+@keyframes fl-corridor-flow {
+  0%   { background-position: 0 -100%; opacity: 0.2; }
+  50%  { opacity: 0.6; }
+  100% { background-position: 0 100%; opacity: 0.2; }
+}
+
+.fl-corridor__text {
+  position: relative;
+  z-index: 2;
+  font-family: var(--fl-font-serif);
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 500;
+  text-align: center;
+  color: var(--fl-amber-bright);
+  letter-spacing: var(--fl-ls-title);
+  max-width: min(80vw, 720px);
+  padding: 0 var(--fl-space-6);
+  text-shadow: 0 0 24px var(--fl-amber-glow);
+}
+
+/* 走廊文字进场后比模块内容更柔和的呈现 */
+.fl-corridor.fl-enter.is-visible .fl-corridor__text {
+  animation: fl-corridor-text-glow 3s var(--fl-ease-sine) infinite;
+}
+@keyframes fl-corridor-text-glow {
+  0%, 100% { text-shadow: 0 0 16px var(--fl-amber-glow); }
+  50%      { text-shadow: 0 0 32px var(--fl-amber-glow), 0 0 8px var(--fl-amber); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-corridor__light--left,
+  .fl-corridor__light--right { animation: none; }
+}

@@ -1,0 +1,157 @@
+/* ============================================================
+   FlameLab · 全局关键帧动画
+   对照提示词 2.5 动效原则
+   优雅克制 · 缓入-匀速-缓出物理节奏 · 呼吸感 · 60fps
+   进场统一语言：blur(8px)→0 + translateY(20px)→0 + opacity 0→1
+   ============================================================ */
+
+/* ---------- 进场动画（统一视觉语言） ---------- */
+@keyframes fl-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* 进场工具类：配合 IntersectionObserver 使用
+   默认隐藏，进入视口后 .is-visible 触发动画 */
+.fl-enter {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(8px);
+  transition: opacity 0.7s var(--fl-ease-out),
+              transform 0.7s var(--fl-ease-out),
+              filter 0.7s var(--fl-ease-out);
+  will-change: opacity, transform, filter;
+}
+.fl-enter.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* stagger 修饰 */
+.fl-enter--delay-1 { transition-delay: 0.1s; }
+.fl-enter--delay-2 { transition-delay: 0.2s; }
+.fl-enter--delay-3 { transition-delay: 0.3s; }
+.fl-enter--delay-4 { transition-delay: 0.4s; }
+
+/* ---------- 弹性弹跳（卡通风） ---------- */
+@keyframes fl-bounce {
+  0%, 100% { transform: translateY(0); }
+  30%      { transform: translateY(-8px); }
+  50%      { transform: translateY(-4px); }
+  70%      { transform: translateY(-6px); }
+}
+.fl-bounce { animation: fl-bounce 0.6s var(--fl-ease-bounce); }
+
+@keyframes fl-pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.fl-pop { animation: fl-pop 0.4s var(--fl-ease-bounce); }
+
+/* ---------- 呼吸（标题光晕缓慢脉动，4秒周期） ---------- */
+@keyframes fl-breathe {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+.fl-breathe {
+  animation: fl-breathe 4s var(--fl-ease-sine) infinite;
+}
+
+/* ---------- 缓慢浮动（悬浮元素轻微上下） ---------- */
+@keyframes fl-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.fl-float {
+  animation: fl-float 6s var(--fl-ease-sine) infinite;
+}
+
+/* ---------- 光晕脉动（导航/徽章提示） ---------- */
+@keyframes fl-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px var(--fl-amber-glow);
+  }
+  50% {
+    box-shadow: 0 0 24px var(--fl-amber-glow), 0 0 4px var(--fl-amber);
+  }
+}
+.fl-glow-pulse {
+  animation: fl-glow-pulse 2.5s var(--fl-ease-sine) infinite;
+}
+
+/* ---------- 火焰跳动（CSS 多层伪元素烧瓶内火焰兜底，主用 Three.js） ---------- */
+@keyframes fl-flicker-core {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+  25%      { transform: scaleY(1.08) scaleX(0.96); opacity: 1; }
+  50%      { transform: scaleY(0.95) scaleX(1.04); opacity: 0.9; }
+  75%      { transform: scaleY(1.05) scaleX(0.98); opacity: 1; }
+}
+
+/* ---------- 答错温和摇晃（幅度小、时间短） ---------- */
+@keyframes fl-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(5px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(2px); }
+}
+.fl-shake {
+  animation: fl-shake 0.45s var(--fl-ease-inout);
+}
+
+/* ---------- 流动光点（闯关路径、方程式箭头） ---------- */
+@keyframes fl-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ---------- 旋转（缓慢自转装饰） ---------- */
+@keyframes fl-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.fl-spin-slow {
+  animation: fl-spin-slow 40s linear infinite;
+}
+
+/* ---------- 向下箭头跳动（首屏滚动邀请） ---------- */
+@keyframes fl-bounce-down {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(10px); opacity: 1; }
+}
+.fl-bounce-down {
+  animation: fl-bounce-down 2s var(--fl-ease-sine) infinite;
+}
+
+/* ---------- 暂停动画的辅助类（彩蛋/交互控制） ---------- */
+.fl-paused {
+  animation-play-state: paused !important;
+}
+
+/* ---------- 减少动画偏好：关闭非必要动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fl-enter {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity 0.2s ease;
+  }
+  .fl-breathe,
+  .fl-float,
+  .fl-glow-pulse,
+  .fl-spin-slow,
+  .fl-bounce-down {
+    animation: none;
+  }
+}

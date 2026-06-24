@@ -1,0 +1,103 @@
+{
+  "atoms": {
+    "C": {
+      "name": "碳",
+      "color": "#2a2a2a",
+      "radius": 0.4,
+      "metalness": 0.3,
+      "roughness": 0.2,
+      "clearcoat": 0.8,
+      "atomicNumber": 6,
+      "atomicMass": 12.01
+    },
+    "O": {
+      "name": "氧",
+      "color": "#c43030",
+      "radius": 0.35,
+      "metalness": 0.2,
+      "roughness": 0.25,
+      "clearcoat": 0.6,
+      "atomicNumber": 8,
+      "atomicMass": 16.00
+    },
+    "H": {
+      "name": "氢",
+      "color": "#e8e4df",
+      "radius": 0.25,
+      "metalness": 0.1,
+      "roughness": 0.3,
+      "clearcoat": 0.4,
+      "atomicNumber": 1,
+      "atomicMass": 1.008
+    }
+  },
+  "bonds": {
+    "C=O": { "length": 1.16, "type": "double", "color": "#666666" },
+    "O=O": { "length": 1.21, "type": "double", "color": "#666666" },
+    "C-O": { "length": 1.43, "type": "single", "color": "#666666" },
+    "C#O": { "length": 1.13, "type": "triple", "color": "#666666" },
+    "O-H": { "length": 0.96, "type": "single", "color": "#666666" }
+  },
+  "molecules": {
+    "CO2": {
+      "name": "二氧化碳",
+      "geometry": "linear",
+      "bondAngle": 180,
+      "formula": "CO_2",
+      "description": "无色无味气体，能使澄清石灰水变浑浊，不支持燃烧且密度大于空气。"
+    },
+    "O2": {
+      "name": "氧气",
+      "geometry": "diatomic",
+      "bondAngle": null,
+      "formula": "O_2",
+      "description": "助燃气体，燃烧的必要条件之一，约占空气体积的21%。"
+    },
+    "CO": {
+      "name": "一氧化碳",
+      "geometry": "diatomic",
+      "bondAngle": null,
+      "formula": "CO",
+      "description": "有毒气体，不完全燃烧的产物，能与血红蛋白结合导致中毒。"
+    },
+    "H2O": {
+      "name": "水",
+      "geometry": "bent",
+      "bondAngle": 104.5,
+      "formula": "H_2O",
+      "description": "燃烧的常见产物之一，由氢元素氧化生成。"
+    },
+    "C": {
+      "name": "碳原子",
+      "geometry": "monoatomic",
+      "bondAngle": null,
+      "formula": "C",
+      "description": "碳是燃烧反应中常见的可燃元素，木柴、煤炭中都含大量碳。"
+    }
+  },
+  "reactions": {
+    "complete_combustion": {
+      "name": "完全燃烧",
+      "equation": "C + O_2 -> CO_2",
+      "stages": [
+        { "time": 0, "label": "初始状态", "description": "碳原子和氧分子各自悬浮" },
+        { "time": 2, "label": "接近与活化", "description": "获得活化能，粒子靠近，键开始拉伸" },
+        { "time": 4, "label": "键断裂", "description": "O=O双键断裂，氧原子分离" },
+        { "time": 6, "label": "新键形成", "description": "C=O双键生成，释放能量" },
+        { "time": 8, "label": "产物展示", "description": "CO₂分子形成，可自由观察" }
+      ]
+    },
+    "incomplete_combustion": {
+      "name": "不完全燃烧",
+      "equation": "2C + O_2 -> 2CO",
+      "warning": "不完全燃烧会产生有毒的一氧化碳！",
+      "stages": [
+        { "time": 0, "label": "初始状态", "description": "两个碳原子和氧分子悬浮" },
+        { "time": 2, "label": "接近与活化", "description": "氧气不足，活化能有限" },
+        { "time": 4, "label": "键断裂", "description": "O=O双键断裂" },
+        { "time": 6, "label": "新键形成", "description": "C#O三键生成，形成一氧化碳" },
+        { "time": 8, "label": "产物展示", "description": "两个CO分子形成" }
+      ]
+    }
+  }
+}
